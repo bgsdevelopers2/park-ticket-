@@ -5,6 +5,7 @@ RUN a2enmod rewrite
 
 # Suppress legacy notices/warnings in production while logging errors
 RUN { \
+    echo 'output_buffering = 4096'; \
     echo 'display_errors = Off'; \
     echo 'log_errors = On'; \
     echo 'error_reporting = E_ALL & ~E_DEPRECATED & ~E_NOTICE & ~E_WARNING'; \
