@@ -10,6 +10,7 @@ if (!defined('MYSQLI_BOTH')) {
     define('MYSQLI_BOTH', 3);
 }
 
+if (!class_exists('D1Result')) {
 class D1Result {
     public $num_rows = 0;
     private $rows = array();
@@ -65,7 +66,9 @@ class D1Result {
         $this->position = 0;
     }
 }
+}
 
+if (!class_exists('D1Connection')) {
 class D1Connection {
     private $accountId;
     private $databaseId;
@@ -232,13 +235,16 @@ class D1Connection {
         return true;
     }
 }
-
-$cfAccountId = getenv('CF_ACCOUNT_ID') ?: 'f8fcd50e9943a75283fb7cd69d0b7c30';
-$cfD1DatabaseId = getenv('CF_D1_DATABASE_ID') ?: 'c4b16a3b-f3a3-4f60-9ad9-620dfd30f7c2';
-$cfApiToken = getenv('CF_API_TOKEN') ?: '';
-
-if ($cfApiToken === '') {
-    die('Missing CF_API_TOKEN environment variable for Cloudflare D1.');
 }
 
-$conn = new D1Connection($cfAccountId, $cfD1DatabaseId, $cfApiToken);
+if (!isset($conn) || !($conn instanceof D1Connection)) {
+    $cfAccountId = getenv('CF_ACCOUNT_ID') ?: 'f8fcd50e9943a75283fb7cd69d0b7c30';
+    $cfD1DatabaseId = getenv('CF_D1_DATABASE_ID') ?: 'c4b16a3b-f3a3-4f60-9ad9-620dfd30f7c2';
+    $cfApiToken = getenv('CF_API_TOKEN') ?: '';
+
+    if ($cfApiToken === '') {
+        die('Missing CF_API_TOKEN environment variable for Cloudflare D1.');
+    }
+
+    $conn = new D1Connection($cfAccountId, $cfD1DatabaseId, $cfApiToken);
+}

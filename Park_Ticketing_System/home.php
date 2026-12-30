@@ -22,7 +22,7 @@ if($_SESSION['login_type'] != 1)
            <div class="col-12 col-sm-6 col-md-4">
             <div class="small-box bg-light shadow-sm border">
               <div class="inner">
-                <h3><?php $sales = $conn->query("SELECT sum(amount) as sales FROM ticket_list where date(date_created) ='".date('Y-m-d')."' "); echo $sales->num_rows > 0 ? number_format($sales->fetch_array()['sales']) : '0.00' ?></h3>
+                <h3><?php $sales = $conn->query("SELECT sum(amount) as sales FROM ticket_list where date(date_created) ='".date('Y-m-d')."' "); $salesRow = $sales && $sales->num_rows > 0 ? $sales->fetch_array() : array('sales' => 0); echo number_format((float)($salesRow['sales'] ?? 0), 2); ?></h3>
 
                 <p>Total Sales Today</p>
               </div>
