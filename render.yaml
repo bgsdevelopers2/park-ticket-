@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: park-ticketing-system
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: CF_ACCOUNT_ID
+        value: f8fcd50e9943a75283fb7cd69d0b7c30
+      - key: CF_D1_DATABASE_ID
+        value: c4b16a3b-f3a3-4f60-9ad9-620dfd30f7c2
+      - key: CF_D1_DATABASE_NAME
+        value: pt
+      - key: CF_API_TOKEN
+        sync: false
